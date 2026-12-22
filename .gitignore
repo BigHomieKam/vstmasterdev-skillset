@@ -1,0 +1,116 @@
+# =============================================================================
+# Kamamori VST Studio - repository ignore rules
+# Prepared in P0. These rules exclude generated/derived content from version
+# control. NOTHING is deleted by this file: matched files stay on disk.
+# Deliberately NOT ignored: source, docs, PDFs, forensic logs, and any file
+# whose value is still undecided. Those are left for baseline review.
+# =============================================================================
+
+# ---- CMake build trees ------------------------------------------------------
+build/
+**/build/
+**/_build/
+_bootstrap_debug/
+_bootstrap_test/
+_test_cmake_vs2026/
+_test_platform/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+**/_juce/
+**/*_artefacts/
+**/ZERO_CHECK*
+**/ALL_BUILD*
+
+# ---- Generated IDE project files -------------------------------------------
+**/*.sln
+**/*.slnx
+**/*.vcxproj
+**/*.vcxproj.filters
+**/*.vcxproj.user
+**/*.tlog/
+**/*.lastbuildstate
+**/*.recipe
+
+# ---- Compiled artifacts and generated binaries -----------------------------
+**/*.obj
+**/*.o
+**/*.pdb
+**/*.ilk
+**/*.exe
+**/*.dll
+**/*.lib
+**/*.exp
+**/*.vst3/
+**/*.vst3
+**/*.component/
+**/*.app/
+PROJECTS/*/bin/
+
+# ---- Large binaries: reference library -------------------------------------
+# The 15 source PDFs stay on disk, untouched, but are excluded from history
+# because they are ~203 MB and immutable. Their identity is recorded in
+# 00_SYSTEM/PDF_MANIFEST.json (path, byte size, SHA-256) so integrity can be
+# re-verified at any time without storing the files in Git.
+*.pdf
+
+# ---- Forensic logs, scratch and one-off reports ----------------------------
+# Kept on disk as evidence for the Phase-1 audit; excluded from history.
+# These are outputs, not inputs, and must never be treated as build scripts.
+cmake_*.log
+cmake_*.txt
+cmake_status.json
+build_output.txt
+build_summary.txt
+test_result.txt
+test_write.txt
+_*_deep_report.txt
+_audit_output.txt
+_dir_out.txt
+_investigation_report.txt
+_verify_out.txt
+_verify_output.txt
+_deep_pdf_integrity_investigation.txt
+_pdf_audit*.json
+# PDF reconciliation summary - kept on disk, out of history by owner decision
+_pdf_reconciliation_report.md
+_deep_investigation/
+
+# ---- Machine-local editor settings -----------------------------------------
+# Contains an absolute C-drive path. A portable replacement may be committed.
+.vscode/settings.json
+
+# ---- Machine-local generated configuration ---------------------------------
+# env.json is produced by 04_TOOLCHAIN/Resolve-Environment.ps1 and contains
+# absolute paths for THIS machine only. It is regenerated, never shared.
+04_TOOLCHAIN/env.json
+# Generated variable shims, written by Resolve-Environment.ps1 -Emit.
+04_TOOLCHAIN/env.ps1
+04_TOOLCHAIN/env.cmd
+
+# ---- Credentials and secrets ----------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+id_rsa*
+secrets/
+.freebuff/project-id
+
+# ---- Python and OS clutter -------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Transient scratch -----------------------------------------------------
+temp_*
+*.tmp
+*.bak
+~$*
